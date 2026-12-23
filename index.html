@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VOLTA — Pasta House · Turn the Olive-Wood Board</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230D34A8'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-weight='700' font-size='36' fill='%23FAF7EE'%3EV%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="VOLTA Pasta House — Six signature plates on a tilted olive-wood board. Drag to turn the board and warm olive oil pours into the next pasta." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Custom Tactile Drag Cursor (Desktop Hover Over Olive-Wood Board) -->
+  <div id="board-cursor" class="board-cursor" aria-hidden="true">
+    <span id="board-cursor-label">DRAG</span>
+  </div>
+
+  <!-- Sticky Editorial Navigation -->
+  <header class="site-header" id="site-header">
+    <a href="#hero" class="brand-mark" aria-label="VOLTA Pasta House Home">
+      <span class="brand-badge" aria-hidden="true">V</span>
+      <span class="brand-word">VOLTA</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary Navigation">
+      <a href="#menu-stack">MENU</a>
+      <a href="#dining-room">LA SALA</a>
+      <a href="#orbit-table">LA TAVOLA</a>
+      <a href="#reserve">VISIT</a>
+    </nav>
+    <div class="header-right">
+      <span id="dish-counter" class="header-counter" aria-live="polite">01 / 06</span>
+      <button type="button" id="open-tray-btn" class="tray-pill-btn" aria-label="Open table order slip">
+        <span>TABLE</span>
+        <span id="tray-count" class="tray-badge">0</span>
+      </button>
+      <a href="#reserve" class="nav-cta">RESERVE</a>
+    </div>
+  </header>
+
+  <!-- Slide-Over Italian Kitchen Order Slip Drawer -->
+  <div id="tray-backdrop" class="tray-backdrop" hidden></div>
+  <aside id="tray-drawer" class="tray-drawer" aria-label="Table Order Slip" aria-hidden="true">
+    <div class="tray-top-strip" aria-hidden="true"></div>
+    <div class="tray-header">
+      <div>
+        <p class="tray-kicker">VOLTA · BRERA KITCHEN SLIP</p>
+        <h2 class="tray-title">YOUR TABLE ORDER</h2>
+      </div>
+      <button type="button" id="close-tray-btn" class="tray-close-btn" aria-label="Close order slip">✕</button>
+    </div>
+    <div id="tray-items" class="tray-items"></div>
+    <div class="tray-footer">
+      <div class="tray-total-row">
+        <span>ESTIMATED TABLE TOTAL</span>
+        <strong id="tray-total">€0</strong>
+      </div>
+      <p class="tray-note">Pre-select plates for your table reservation — cooked fresh the moment you sit.</p>
+      <button type="button" id="tray-to-reserve" class="tray-submit-btn">ATTACH TO RESERVATION →</button>
+    </div>
+  </aside>
+
+  <!-- Toast feedback pill when adding a plate -->
+  <div id="toast-pill" class="toast-pill" role="status" aria-live="polite"></div>
+
+  <main>
+    <!-- SECTION 1: HERO — SATURATED DISH WORLDS, TILTED BOARD & RING OF 6 PLATES -->
+    <section class="hero" id="hero" aria-label="Interactive Olive-Wood Pasta Board">
+      <!-- Viscous olive-oil pour + droplets canvas -->
+      <canvas id="oil-canvas" class="oil-canvas" aria-hidden="true"></canvas>
+
+      <!-- Slowly turning ceramic majolica medallion (cobalt, shifting to terracotta on Nero) -->
+      <div class="majolica-wrap" id="majolica-wrap" aria-hidden="true">
+        <svg class="majolica-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <g id="maj-petal">
+              <path d="M200 18 C216 58 216 94 200 120 C184 94 184 58 200 18Z" fill="none" stroke="currentColor" stroke-width="2.6"/>
+              <path d="M200 34 C209 62 209 86 200 105 C191 86 191 62 200 34Z" fill="currentColor" opacity="0.22"/>
+              <circle cx="200" cy="11" r="4" fill="currentColor"/>
+              <path d="M186 128 Q200 106 214 128" fill="none" stroke="currentColor" stroke-width="2"/>
+            </g>
+          </defs>
+          <circle cx="200" cy="200" r="192" fill="rgba(255,255,255,0.12)" stroke="currentColor" stroke-width="2.5"/>
+          <circle cx="200" cy="200" r="176" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5"/>
+          <circle cx="200" cy="200" r="126" fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="200" cy="200" r="76" fill="none" stroke="currentColor" stroke-width="2.2"/>
+          <circle cx="200" cy="200" r="24" fill="currentColor" opacity="0.28"/>
+          <g>
+            <use href="#maj-petal" transform="rotate(0 200 200)"/>
+            <use href="#maj-petal" transform="rotate(30 200 200)"/>
+            <use href="#maj-petal" transform="rotate(60 200 200)"/>
+            <use href="#maj-petal" transform="rotate(90 200 200)"/>
+            <use href="#maj-petal" transform="rotate(120 200 200)"/>
+            <use href="#maj-petal" transform="rotate(150 200 200)"/>
+            <use href="#maj-petal" transform="rotate(180 200 200)"/>
+            <use href="#maj-petal" transform="rotate(210 200 200)"/>
+            <use href="#maj-petal" transform="rotate(240 200 200)"/>
+            <use href="#maj-petal" transform="rotate(270 200 200)"/>
+            <use href="#maj-petal" transform="rotate(300 200 200)"/>
+            <use href="#maj-petal" transform="rotate(330 200 200)"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Giant self-fitting condensed rolling dish word -->
+      <div class="giant-word-stage" aria-hidden="true">
+        <div id="giant-word" class="giant-word"></div>
+      </div>
+
+      <!-- 7 Fixed Float Slots for Bursting Parallax Ingredients -->
+      <div id="ingredient-layer" class="ingredient-layer" aria-hidden="true"></div>
+
+      <!-- 3-Column Editorial Hero Grid: Left Copy | Center Board | Right Price & Ingredienti -->
+      <div class="hero-stage-grid">
+        <!-- Left Column: Dish Story & CTAs -->
+        <div class="hero-col-left">
+          <p id="dish-eyebrow" class="hero-eyebrow"></p>
+          <div class="headline-mask">
+            <h1 id="dish-headline" class="dish-headline"></h1>
+          </div>
+          <p id="dish-subname" class="dish-subname"></p>
+          <p id="dish-note" class="dish-note"></p>
+          <div class="hero-cta-row">
+            <button type="button" id="add-current-btn" class="btn-solid">+ ADD TO TABLE</button>
+            <button type="button" id="see-plate-btn" class="btn-outline">SEE THE PLATE</button>
+          </div>
+          <p id="dish-tags" class="dish-tags"></p>
+        </div>
+
+        <!-- Center Stage: Tilted Olive-Wood Board + Ring of 6 Plates + Swinging Silver Fork -->
+        <div id="board-stage" class="board-stage" role="region" aria-label="Draggable olive-wood pasta board. Drag horizontally or use Left and Right arrow keys to turn the board.">
+          <div class="olive-board-wrap">
+            <div class="olive-board-rim"></div>
+            <img id="olive-board-img" class="olive-board-img" src="assets/img/olive-board.webp" alt="Round Italian olive-wood board" draggable="false" />
+          </div>
+          <div id="plate-ring" class="plate-ring"></div>
+
+          <!-- Swinging Vintage Silver Fork -->
+          <div id="silver-fork" class="silver-fork" aria-hidden="true">
+            <svg viewBox="0 0 80 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="silverMetal" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#8B9099"/>
+                  <stop offset="28%" stop-color="#F6F7FA"/>
+                  <stop offset="52%" stop-color="#C8CDD6"/>
+                  <stop offset="78%" stop-color="#FFFFFF"/>
+                  <stop offset="100%" stop-color="#767C86"/>
+                </linearGradient>
+                <linearGradient id="silverHandle" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#7A808A"/>
+                  <stop offset="35%" stop-color="#ECEFF4"/>
+                  <stop offset="68%" stop-color="#B9BFC9"/>
+                  <stop offset="100%" stop-color="#6A707A"/>
+                </linearGradient>
+              </defs>
+              <path d="M18 12 C18 8 22 8 22 12 L23 94 L19 94 Z" fill="url(#silverMetal)"/>
+              <path d="M31 10 C31 6 35 6 35 10 L35 94 L31 94 Z" fill="url(#silverMetal)"/>
+              <path d="M45 10 C45 6 49 6 49 10 L49 94 L45 94 Z" fill="url(#silverMetal)"/>
+              <path d="M58 12 C58 8 62 8 62 12 L61 94 L57 94 Z" fill="url(#silverMetal)"/>
+              <path d="M19 92 C19 118 33 128 35 148 L34 222 C33 262 24 294 27 316 C29 330 51 330 53 316 C56 294 47 262 46 222 L45 148 C47 128 61 118 61 92 Z" fill="url(#silverHandle)"/>
+              <path d="M40 124 L40 314" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Right Column: Condensed Price & Interactive Ingredienti -->
+        <div class="hero-col-right">
+          <div class="price-block">
+            <span class="price-kicker">PER PLATE</span>
+            <div id="dish-price" class="dish-price">€16</div>
+            <span id="dish-region" class="dish-region"></span>
+          </div>
+          <div class="ingredienti-box">
+            <span class="ingredienti-label">INGREDIENTI · HOVER TO SPOT</span>
+            <ul id="dish-ingredienti" class="ingredienti-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Controls: Drag Pill + Auto-Turn Toggle + Dish Tabs + Arrows -->
+      <div class="hero-bottom-bar">
+        <div class="bottom-left-meta">
+          <div class="drag-hint" id="drag-hint">
+            <span>↔ DRAG BOARD · KEYS ← →</span>
+          </div>
+          <button type="button" id="autoplay-toggle" class="autoplay-btn" aria-pressed="true" title="Toggle board auto-rotation">
+            <span class="autoplay-dot" aria-hidden="true"></span>
+            <span id="autoplay-label">AUTO-TURN</span>
+          </button>
+        </div>
+
+        <div class="controls-bar">
+          <button id="prev-dish" class="arrow-btn" type="button" aria-label="Previous pasta plate">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          </button>
+          <div id="dish-tabs" class="dish-tabs" role="tablist" aria-label="Select signature pasta dish"></div>
+          <button id="next-dish" class="arrow-btn" type="button" aria-label="Next pasta plate">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: SIX FULL-SCREEN STACKING MENU PANELS -->
+    <section id="menu-stack" class="menu-stack" aria-label="Six Signature Menu Panels"></section>
+
+    <!-- SECTION 3: LA SALA · THE DINING ROOM & IL PASSE -->
+    <section id="dining-room" class="dining-section" aria-label="La Sala — The Dining Room and Kitchen Pass">
+      <div class="dining-hero">
+        <div class="dining-media-wrap">
+          <img id="dining-room-img" class="dining-room-img" src="assets/img/dining-room.webp" alt="VOLTA candlelit dining room with warm plaster walls and open travertine kitchen pass" />
+          <div class="dining-scrim"></div>
+        </div>
+
+        <div class="dining-overlay">
+          <p class="section-eyebrow">LA SALA · THE DINING ROOM</p>
+          <h2 class="dining-display">MORE THAN DINNER. <em>A long Sunday.</em></h2>
+          <p id="lit-headline" class="lit-headline"></p>
+          <div class="dining-caption-row">
+            <span>IL PASSE · LIVE FROM THE KITCHEN</span>
+            <span>40 SEATS · ONE LONG OAK TABLE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- IL PASSE: Cream Pass Bar with Moving Belt of Plates -->
+      <div class="pass-band" aria-label="Plates leaving the kitchen pass">
+        <div class="pass-header">
+          <span class="pass-dot"></span>
+          <span class="pass-label">IL PASSE · LIVE FROM THE KITCHEN</span>
+          <span class="pass-sub">Click any plate to bring it to the board</span>
+        </div>
+        <div class="pass-track-wrap">
+          <div id="pass-belt" class="pass-belt"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: LA TAVOLA · DEEP ESPRESSO + COBALT HALF-SUN + ORBITING TABLE + STATS -->
+    <section id="orbit-table" class="orbit-section" aria-label="La Tavola — The Orbiting Round Table">
+      <div class="cobalt-half-sun" aria-hidden="true"></div>
+      <div class="orbit-inner">
+        <div class="orbit-header-grid">
+          <div class="orbit-copy">
+            <p class="section-eyebrow">LA TAVOLA · THE EXPERIENCE</p>
+            <h2 class="orbit-title">ORDER FOR THE TABLE.<br /><em>Everything turns.</em></h2>
+            <p class="orbit-desc">
+              Every evening at VOLTA begins before sunrise with forty-yolk sheets and ends when the final batch of hand-cut dough leaves the pass. Scroll to orbit the communal board.
+            </p>
+          </div>
+          <div id="stats-grid" class="stats-grid"></div>
+        </div>
+
+        <div class="orbit-stage-wrap">
+          <div id="orbit-table-disc" class="orbit-table-disc">
+            <div class="orbit-wood-surface">
+              <img id="orbit-board-img" src="assets/img/olive-board.webp" alt="" aria-hidden="true" />
+            </div>
+            <div class="orbit-center-seal">
+              <span>VOLTA</span>
+              <small>PASTA HOUSE</small>
+            </div>
+            <div id="orbit-plates" class="orbit-plates"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: PRENOTA · VISIT & DEMO RESERVATION CARD -->
+    <section id="reserve" class="reserve-section" aria-label="Prenota — Table Reservation">
+      <div class="reserve-container">
+        <div class="reserve-card" id="reserve-card">
+          <form id="reserve-form" class="reserve-form" novalidate>
+            <p class="form-eyebrow">PRENOTA · DEMO RESERVATION</p>
+            <h2 class="reserve-card-title">PULL UP A CHAIR.</h2>
+
+            <div id="attached-order-banner" class="attached-order-banner" hidden></div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="res-name">NAME</label>
+                <input id="res-name" name="name" type="text" placeholder="Your name" required />
+              </div>
+              <div class="field">
+                <label for="res-date">DATE</label>
+                <input id="res-date" name="date" type="date" required />
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label>GUESTS</label>
+                <div class="guest-stepper">
+                  <button type="button" id="guests-dec" aria-label="Decrease guests">−</button>
+                  <span id="guests-val">2 Guests</span>
+                  <button type="button" id="guests-inc" aria-label="Increase guests">+</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="res-plate">FIRST PLATE</label>
+                <select id="res-plate" name="plate">
+                  <option value="POMODORO">01 · Pomodoro (€16)</option>
+                  <option value="BASILICO">02 · Basilico (€17)</option>
+                  <option value="LIMONE">03 · Limone (€18)</option>
+                  <option value="TARTUFO">04 · Tartufo (€29)</option>
+                  <option value="NERO">05 · Nero (€26)</option>
+                  <option value="CARBONARA">06 · Carbonara (€19)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>TIME</label>
+              <div class="pill-group" id="time-pills" role="radiogroup" aria-label="Seating time">
+                <button type="button" class="choice-pill" data-value="19:00">19:00</button>
+                <button type="button" class="choice-pill active" data-value="20:00">20:00</button>
+                <button type="button" class="choice-pill" data-value="20:45">20:45</button>
+                <button type="button" class="choice-pill" data-value="21:30">21:30</button>
+              </div>
+            </div>
+
+            <p id="form-error" class="form-error" role="alert"></p>
+
+            <button type="submit" class="submit-btn">HOLD MY TABLE →</button>
+          </form>
+
+          <!-- Confirmed Ticket View -->
+          <div id="reserve-confirmed" class="reserve-confirmed" hidden>
+            <div class="confirmed-stamp">CONFERMATO</div>
+            <p class="confirmed-kicker">DEMO TABLE HELD · NO CHARGE</p>
+            <h3 id="conf-heading" class="confirmed-title">A presto.</h3>
+            <dl id="conf-summary" class="confirmed-summary"></dl>
+            <button type="button" id="reset-reserve" class="reset-btn">Book Another Table</button>
+          </div>
+        </div>
+
+        <div class="reserve-info-col">
+          <div class="info-block">
+            <p class="info-eyebrow">FIND US</p>
+            <p class="info-large">14 Via del Forno, Brera<br />20121 Milano, Italia</p>
+          </div>
+          <div class="info-block">
+            <p class="info-eyebrow">HOURS</p>
+            <div class="reserve-hours" id="reserve-hours"></div>
+          </div>
+          <div class="info-block">
+            <p class="info-eyebrow">SAY CIAO</p>
+            <p class="info-large">+39 02 8942 1984<br />tavola@voltapasta.it</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- COBALT BLUE MONUMENTAL FOOTER -->
+  <footer class="cobalt-footer">
+    <div class="majolica-tile-border" aria-hidden="true"></div>
+    <div class="footer-inner">
+      <div class="footer-top-row">
+        <p class="footer-tagline"><em>Good pasta, long tables.</em></p>
+        <ul id="footer-dishes" class="footer-dish-pills"></ul>
+      </div>
+
+      <div class="footer-monument">
+        <p class="footer-wordmark">VOLTA</p>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 VOLTA PASTA HOUSE</span>
+        <span>ROLLED BY HAND · COOKED TO ORDER</span>
+        <a href="#hero" class="back-top-btn">BACK TO THE BOARD ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
