@@ -1,0 +1,30 @@
+# VOLTA Pasta House (RestroPrime)
+
+> Interactive artisanal Italian pasta house website hosted at https://restroprime.vercel.app/. Six signature bronze-die and forty-yolk handmade pasta plates presented on a turning olive-wood board.
+
+## Restaurant Details
+- **Name**: VOLTA Pasta House
+- **URL**: https://restroprime.vercel.app/
+- **Address**: 14 Via del Forno, Brera, 20121 Milano, Italia
+- **Phone**: +39 02 8942 1984
+- **Email**: tavola@voltapasta.it
+- **Hours**:
+  - Tuesday – Friday: 18:30 – 23:30
+  - Saturday – Sunday: 12:30 – 15:30, 18:30 – 00:00
+  - Monday: Closed for dough rolling
+
+## The Six Signature Plates
+1. **POMODORO — Spaghetti al Pomodoro San Marzano (€16)**: Bronze-die Spaghetti No. 5, DOP San Marzano tomatoes, Genovese basil, cold-pressed Nocellara olive oil, 24-month Parmigiano. Vegetarian. Pairing: Etna Rosso DOC, 2022.
+2. **BASILICO — Trofie al Pesto Genovese (€17)**: Hand-twisted Ligurian trofie, marble-mortar Pra' basil, toasted Mediterranean pine nuts, Pecorino Fiore Sardo & Parmigiano. Vegetarian. Pairing: Vermentino Colli di Luni, 2023.
+3. **LIMONE — Tagliolini al Limone di Amalfi (€18)**: 40-yolk hand-cut tagliolini, Sfusato Amalfitano lemon & candied zest, cultured Alpine butter, cracked Tellicherry pepper, garden mint. Vegetarian. Pairing: Greco di Tufo Riserva, 2022.
+4. **TARTUFO — Tajarin al Tartufo Nero (€29)**: Knife-cut Piedmontese tajarin, shaved black Norcia truffle, browned mountain butter, crisp sage leaf, aged Parmigiano. Pairing: Barbaresco DOCG, 2020.
+5. **NERO — Spaghetti al Nero di Seppia (€26)**: Cuttlefish-ink spaghetti, flash-seared calamari rings, blistered Datterini tomatoes, Calabrian chilli, flat-leaf parsley. Pairing: Carricante Etna Bianco, 2023.
+6. **CARBONARA — Rigatoni alla Carbonara Romana (€19)**: Ridged Gragnano rigatoni, 90-day cured crispy guanciale, golden pasture egg-yolk & Pecorino Romano DOP crema, toasted Sarawak black pepper. Pairing: Frascati Superiore DOCG, 2023.
+
+## Website Sections & Interactive Features
+- **Interactive Olive-Wood Board (`#hero`)**: Drag, swipe, or use keyboard arrows to rotate six plates on a 3D-tilted board with canvas olive-oil pour and palette cross-fades.
+- **Full Six-Plate Menu (`#menu-stack`)**: Stacking full-screen editorial dish panels with pairings and `+ ADD TO TABLE` table order slip integration.
+- **La Sala & Il Passe (`#dining-room`)**: Candlelit dining room and live kitchen pass plate belt.
+- **La Tavola (`#orbit-table`)**: Scroll-driven orbiting communal table with daily craft statistics (7am first sheet rolled, 42kg fresh pasta daily, 6 signature worlds, 0 jars or shortcuts).
+- **Prenota (`#reserve`)**: Interactive table reservation card with pre-attached pasta order slip.
+- **FAQ (`#faq`)**: Answers on handmade pasta craft, vegetarian dishes, table reservations, and dietary notes.

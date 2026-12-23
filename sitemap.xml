@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://restroprime.vercel.app/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://restroprime.vercel.app/assets/img/og-cover.jpg</image:loc>
+      <image:title>VOLTA Artisanal Pasta House — Turn the Olive-Wood Board</image:title>
+      <image:caption>Six signature bronze-die Italian pasta plates on a hand-turned olive-wood board.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://restroprime.vercel.app/assets/img/plate-pomodoro.webp</image:loc>
+      <image:title>Spaghetti al Pomodoro San Marzano</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://restroprime.vercel.app/assets/img/plate-basilico.webp</image:loc>
+      <image:title>Trofie al Pesto Genovese</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://restroprime.vercel.app/assets/img/plate-limone.webp</image:loc>
+      <image:title>Tagliolini al Limone di Amalfi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://restroprime.vercel.app/assets/img/plate-tartufo.webp</image:loc>
+      <image:title>Tajarin al Tartufo Nero</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://restroprime.vercel.app/assets/img/plate-nero.webp</image:loc>
+      <image:title>Spaghetti al Nero di Seppia</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://restroprime.vercel.app/assets/img/plate-carbonara.webp</image:loc>
+      <image:title>Rigatoni alla Carbonara Romana</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://restroprime.vercel.app/assets/img/dining-room.webp</image:loc>
+      <image:title>LA SALA — VOLTA Candlelit Milanese Dining Room</image:title>
+    </image:image>
+  </url>
+</urlset>

@@ -621,6 +621,8 @@
     root.style.setProperty("--accent-contrast", t.accentContrast);
     root.style.setProperty("--word-color", t.wordColor);
     root.style.setProperty("--majolica", t.majolica);
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) themeMeta.setAttribute("content", t.bg);
   }
 
   function swingFork() {
